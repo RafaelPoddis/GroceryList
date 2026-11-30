@@ -7,6 +7,7 @@ import android.location.LocationManager
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
+import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -34,6 +35,11 @@ class MainActivity : AppCompatActivity(), LocationListener {
 
         botaoAddList.setOnClickListener {
             startActivity(Intent(this, NewListActivity::class.java))
+        }
+
+        val botaoMenu = findViewById<ImageButton>(R.id.settingsBtn)
+        botaoMenu.setOnClickListener {
+            startActivity(Intent(this, SettingsActivity::class.java))
         }
 
         listsView = findViewById(R.id.listsView)

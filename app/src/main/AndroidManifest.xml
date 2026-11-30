@@ -25,6 +25,7 @@
             </intent-filter>
         </activity>
         <activity android:name=".NewListActivity"/>
+        <activity android:name=".SettingsActivity"/>
     </application>
 
 </manifest>
