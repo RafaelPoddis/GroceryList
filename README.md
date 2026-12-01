@@ -46,6 +46,6 @@ listas
 
 Desenvolvido por:
 
-**Rafael Poddis Busquim e Silva**
+[**Rafael Poddis Busquim e Silva**](https://github.com/RafaelPoddis)
 
-**Marcelo Ramos Gomes**
+[**Marcelo Ramos Gomes**](https://github.com/MarceloRamosGomes)
