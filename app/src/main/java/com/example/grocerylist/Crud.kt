@@ -120,7 +120,7 @@ class Crud(private val context: Context) {
             nomeText.text = item.lista.name
 
             val amountText = itemView.findViewById<TextView>(R.id.qntdItem)
-            amountText.text = item.lista.items.size.toString()
+            amountText.text = context.getString(R.string.defaultItemQntd, item.lista.items.size)
 
             val verLista = itemView.findViewById<LinearLayout>(R.id.listaClicavel)
             verLista.setOnClickListener {

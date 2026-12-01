@@ -5,13 +5,14 @@
     <string name="marketsBtn">Mercados</string>
     <string name="defaultListName">Nome da lista</string>
     <string name="defaultMarketName">Nome do mercado</string>
-    <string name="defaultItemQntd" translatable="false">0</string>
+    <string name="defaultItemQntd">Itens: %1$d</string>
     <string name="defaultMarketDistance" translatable="false">0 Km</string>
     <string name="editBtnDescription">Botão de editar</string>
     <string name="deleteBtnDescription">Botão de deletar</string>
     <string name="addList">+ Adicionar Lista</string>
     <string name="addItem">+ Adicionar Item</string>
     <string name="backBtnDescription">Voltar</string>
+    <string name="createListBtn">Criar Lista</string>
     <string name="noNameError">Coloque um nome na lista!</string>
     <string name="noListsText">Você não possui nenhuma lista!</string>
     <string name="onListsLoadFailure">Erro ao carregar listas!</string>

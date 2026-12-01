@@ -55,7 +55,7 @@
         style="?android:attr/buttonBarButtonStyle"
         android:layout_width="150dp"
         android:layout_height="48dp"
-        android:text="Criar Lista"
+        android:text="@string/createListBtn"
         android:layout_marginBottom="60dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

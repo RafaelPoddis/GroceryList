@@ -23,7 +23,7 @@
         android:src="@drawable/ic_menu"
         android:layout_marginTop="30dp"
         android:layout_marginEnd="15dp"
-        android:contentDescription="menuBtn"
+        android:contentDescription="@string/settingsBtnDescription"
         android:background="@android:color/transparent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"/>
