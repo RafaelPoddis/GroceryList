@@ -11,6 +11,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.ReportFragment.Companion.reportFragment
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.DatabaseReference
@@ -50,7 +51,7 @@ class NewListActivity: AppCompatActivity() {
         criarListaBtn.setOnClickListener {
             val nome = campoNome.text.toString().trim()
             if (nome.isEmpty()) {
-                campoNome.error = "Coloque um nome na lista!"
+                campoNome.error = this.getString(R.string.noNameError)
             } else {
                 listaKey = crud.createLista(Lista(nome))
 
@@ -61,12 +62,12 @@ class NewListActivity: AppCompatActivity() {
 
         addItemBtn.setOnClickListener {
             val nomeItem = EditText(this@NewListActivity).apply {
-                hint = "Nome do item"
+                hint = this@NewListActivity.getString(R.string.itemNameHint)
                 inputType = android.text.InputType.TYPE_CLASS_TEXT
             }
 
             val amountItem = EditText(this@NewListActivity).apply {
-                hint = "Quantidade"
+                hint = this@NewListActivity.getString(R.string.itemAmountHint)
                 inputType = android.text.InputType.TYPE_CLASS_NUMBER
             }
 
@@ -79,10 +80,10 @@ class NewListActivity: AppCompatActivity() {
             }
 
             AlertDialog.Builder(this@NewListActivity)
-                .setTitle("Adicionar Item")
-                .setMessage("Novo item:")
+                .setTitle(this.getString(R.string.addItemTitle))
+                .setMessage(this.getString(R.string.addItemMessage))
                 .setView(linear)
-                .setPositiveButton("Salvar") { _, _ ->
+                .setPositiveButton(this.getString(R.string.addItemBtn)) { _, _ ->
                     val novoItemNome = nomeItem.text.toString()
                     val novoAmountItem = amountItem.text.toString().toIntOrNull()
 
@@ -90,21 +91,21 @@ class NewListActivity: AppCompatActivity() {
                         amountItem.error = "Valor inválido!"
                         Toast.makeText(
                             this@NewListActivity,
-                            "Valor inválido!",
+                            this.getString(R.string.invalidValueOnAddItem),
                             Toast.LENGTH_SHORT
                         ).show()
                     } else if (novoItemNome.isEmpty()) {
                         nomeItem.error = "Valor inválido!"
                         Toast.makeText(
                             this@NewListActivity,
-                            "Nome inválido!",
+                            this.getString(R.string.invalidValueOnAddItem),
                             Toast.LENGTH_SHORT
                         ).show()
                     } else {
                         crud.createItem(Item(novoItemNome, novoAmountItem), listaKey)
                     }
                 }
-                .setNegativeButton("Cancelar", null)
+                .setNegativeButton(this.getString(R.string.negativeBtn), null)
                 .show()
         }
         dbRef.addValueEventListener(object : ValueEventListener {
@@ -145,31 +146,33 @@ class NewListActivity: AppCompatActivity() {
                                         }
 
                                         AlertDialog.Builder(this@NewListActivity)
-                                            .setTitle("Editar Item")
-                                            .setMessage("Nova quantidade de ${itemInfo.name}")
+                                            .setTitle(this@NewListActivity.getString(R.string.editItemTitle))
+                                            .setMessage(this@NewListActivity.getString(R.string.editItemMessage)+" ${itemInfo.name}")
                                             .setView(amountItem)
-                                            .setPositiveButton("Editar") {_,_ ->
+                                            .setPositiveButton(this@NewListActivity.getString(R.string.editItemBtn)) {_,_ ->
                                                 val novoValor = amountItem.text.toString().toIntOrNull()
                                                 if (novoValor == null || novoValor < 0){
-                                                    Toast.makeText(this@NewListActivity, "Valor inválido",
-                                                        Toast.LENGTH_SHORT).show()
+                                                    Toast.makeText(this@NewListActivity,
+                                                        this@NewListActivity.getString(R.string.invalidValueOnAddItem),
+                                                        Toast.LENGTH_SHORT
+                                                    ).show()
                                                 } else {
                                                     crud.updateItem(listaKey, itemKey, novoValor)
                                                 }
                                             }
-                                            .setNegativeButton("Cancelar", null)
+                                            .setNegativeButton(this@NewListActivity.getString(R.string.negativeBtn), null)
                                             .show()
                                     }
 
                                     val deleteItemBtn = itemInflate.findViewById<ImageButton>(R.id.deleteBtn)
                                     deleteItemBtn.setOnClickListener {
                                         AlertDialog.Builder(this@NewListActivity)
-                                            .setTitle("Tem certeza que deseja excluir?")
+                                            .setTitle(this@NewListActivity.getString(R.string.deleteTitle))
                                             .setMessage("${itemInfo.name} - ${itemInfo.amount}")
-                                            .setPositiveButton("Sim") {_,_ ->
+                                            .setPositiveButton(this@NewListActivity.getString(R.string.positiveBtn)) {_,_ ->
                                                 crud.deleteItem(listaKey, itemKey)
                                             }
-                                            .setNegativeButton("Não", null)
+                                            .setNegativeButton(this@NewListActivity.getString(R.string.negativeBtn), null)
                                             .show()
                                     }
                                 }
@@ -181,7 +184,7 @@ class NewListActivity: AppCompatActivity() {
                 override fun onCancelled(error: DatabaseError) {
                     Toast.makeText(
                         this@NewListActivity,
-                        "Nao deu pra mostrar os itens!",
+                        this@NewListActivity.getString(R.string.onItemsLoadFailure),
                         Toast.LENGTH_SHORT
                     )
                         .show()

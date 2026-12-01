@@ -24,7 +24,6 @@ class Crud(private val context: Context) {
 
     private lateinit var itemView: View
     private var listasSalvas = emptyList<ListaComID>()
-    private var itensSalvos = emptyList< ItensComId>()
 
     // Cria a lista no firebase
     fun createLista(lista: Lista): String {
@@ -32,10 +31,19 @@ class Crud(private val context: Context) {
 
         key.setValue(lista)
             .addOnSuccessListener {
-                Toast.makeText(context, "Lista criada com sucesso!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    context,
+                    context.getString(R.string.listCreateSuccess),
+                    Toast.LENGTH_SHORT)
+                    .show()
             }
             .addOnFailureListener {
                 Log.e("Firebase", "Deu um erro aí!")
+                Toast.makeText(
+                    context,
+                    context.getString(R.string.listCreateFailure),
+                    Toast.LENGTH_SHORT
+                ).show()
             }
 
         return key.key!!
@@ -46,10 +54,19 @@ class Crud(private val context: Context) {
             .push()
             .setValue(item)
             .addOnSuccessListener {
-                Toast.makeText(context, "Item criado!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    context,
+                    context.getString(R.string.itemCreateSuccess),
+                    Toast.LENGTH_SHORT
+                ).show()
             }
             .addOnFailureListener {
                 Log.e("Firebase", "Deu ruim no item")
+                Toast.makeText(
+                    context,
+                    context.getString(R.string.itemCreateFailure),
+                    Toast.LENGTH_SHORT
+                ).show()
             }
     }
 
@@ -57,10 +74,18 @@ class Crud(private val context: Context) {
         dbRef.child("${listaId}/items/${itemId}/amount")
             .setValue(novoValor)
             .addOnSuccessListener {
-                Toast.makeText(context, "Valor editado!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    context,
+                    context.getString(R.string.itemUpdateSuccess),
+                    Toast.LENGTH_SHORT
+                ).show()
             }
             .addOnFailureListener {
-                Toast.makeText(context, "Erro ao editar o item!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    context,
+                    context.getString(R.string.itemUpdateFailure),
+                    Toast.LENGTH_SHORT
+                ).show()
             }
     }
 
@@ -68,11 +93,19 @@ class Crud(private val context: Context) {
         val itemsRef = dbRef.child("${listaId}/items/${itemId}")
         itemsRef.removeValue()
             .addOnSuccessListener {
-                Toast.makeText(context, "Item excluido com sucesso!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    context,
+                    context.getString(R.string.itemDeleteSuccess),
+                    Toast.LENGTH_SHORT
+                ).show()
             }
             .addOnFailureListener {
                 Log.e("Firebase", "Excluir item firebase")
-                Toast.makeText(context, "Erro ao excluir item!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    context,
+                    context.getString(R.string.itemDeleteFailure),
+                    Toast.LENGTH_SHORT
+                ).show()
             }
     }
     fun printListas(listsView: LinearLayout) {
@@ -99,19 +132,27 @@ class Crud(private val context: Context) {
             val deletarListaBtn = itemView.findViewById<ImageButton>(R.id.deleteBtn)
             deletarListaBtn.setOnClickListener {
                 AlertDialog.Builder(context)
-                    .setTitle("Tem certeza que deseja excluir?")
+                    .setTitle(context.getString(R.string.deleteTitle))
                     .setMessage("${item.lista.name} - ${item.lista.items.size} itens")
-                    .setPositiveButton("Sim") {_,_ ->
+                    .setPositiveButton(context.getString(R.string.positiveBtn)) {_,_ ->
                         dbRef.child(item.id)
                             .removeValue()
                             .addOnSuccessListener {
-                                Toast.makeText(context, "Lista excluída com sucesso", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(
+                                    context,
+                                    context.getString(R.string.listDeleteSuccess),
+                                    Toast.LENGTH_SHORT
+                                ).show()
                             }
                             .addOnFailureListener {
-                                Toast.makeText(context, "Erro ao excluir lista", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(
+                                    context,
+                                    context.getString(R.string.listDeleteFailure),
+                                    Toast.LENGTH_SHORT
+                                ).show()
                             }
                     }
-                    .setNegativeButton("Cancelar", null)
+                    .setNegativeButton(context.getString(R.string.negativeBtn), null)
                     .show()
             }
             listsView.addView(itemView)
@@ -139,7 +180,7 @@ class Crud(private val context: Context) {
                 listsView.removeAllViews()
                 val texto = TextView(context)
                 if (listas.isEmpty()){
-                    texto.text = "Você não possui nenhuma lista!"
+                    texto.text = context.getString(R.string.noListsText)
                     listsView.addView(texto)
                 } else {
                     printListas(listsView)
@@ -148,7 +189,11 @@ class Crud(private val context: Context) {
 
             override fun onCancelled(error: DatabaseError) {
                 Log.e("Firebase", "Deu ruim")
-                Toast.makeText(context, "Erro ao carregar listas!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    context,
+                    context.getString(R.string.onListsLoadFailure),
+                    Toast.LENGTH_SHORT
+                ).show()
             }
 
         })

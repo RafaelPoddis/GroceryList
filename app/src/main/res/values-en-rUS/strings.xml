@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GroceryList</string>
+    <string name="homeBtn">Home</string>
+    <string name="marketsBtn">Markets</string>
+    <string name="defaultListName">List Name</string>
+    <string name="defaultMarketName">Market name</string>
+    <string name="editBtnDescription">Edit Button</string>
+    <string name="deleteBtnDescription">Delete Button</string>
+    <string name="addList">+ Add List</string>
+    <string name="addItem">+ Add Item</string>
+    <string name="backBtnDescription">Back</string>
+    <string name="settings">Settings</string>
+    <string name="settingsBtnDescription">Settings Button</string>
+    <string name="themeBtn">Theme</string>
+    <string name="lanBtn">Language: </string>
+</resources>

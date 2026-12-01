@@ -1,18 +1,43 @@
 <resources>
     <string name="app_name">GroceryList</string>
-    <string name="title">Anota aqui</string>
-    <string name="homeBtn">Home</string>
-    <string name="marketsBtn">Markets</string>
+    <string name="title" translatable="false">Anota aqui</string>
+    <string name="homeBtn">Menu Principal</string>
+    <string name="marketsBtn">Mercados</string>
     <string name="defaultListName">Nome da lista</string>
     <string name="defaultMarketName">Nome do mercado</string>
-    <string name="defaultItemQntd">0</string>
-    <string name="defaultMarketDistance">0 Km</string>
-    <string name="editBtnDescription">Edit Button</string>
-    <string name="deleteBtnDescription">Delete Button</string>
-    <string name="addList">+ Add List</string>
-    <string name="addItem">+ Add Item</string>
+    <string name="defaultItemQntd" translatable="false">0</string>
+    <string name="defaultMarketDistance" translatable="false">0 Km</string>
+    <string name="editBtnDescription">Botão de editar</string>
+    <string name="deleteBtnDescription">Botão de deletar</string>
+    <string name="addList">+ Adicionar Lista</string>
+    <string name="addItem">+ Adicionar Item</string>
     <string name="backBtnDescription">Voltar</string>
-    <string name="saveBtnDescription">Save List</string>
+    <string name="noNameError">Coloque um nome na lista!</string>
+    <string name="noListsText">Você não possui nenhuma lista!</string>
+    <string name="onListsLoadFailure">Erro ao carregar listas!</string>
+    <string name="listCreateSuccess">Lista criada com sucesso!</string>
+    <string name="listCreateFailure">Erro ao criar lista!</string>
+    <string name="listDeleteSuccess">Lista excluída com sucesso!</string>
+    <string name="listDeleteFailure">Erro ao excluir lista!</string>
+    <string name="itemCreateSuccess">Item adicionado!</string>
+    <string name="itemCreateFailure">Erro ao adicionar item!</string>
+    <string name="itemUpdateSuccess">Valor editado!</string>
+    <string name="itemUpdateFailure">Erro ao editar valor!</string>
+    <string name="itemDeleteSuccess">Item excluído com sucesso!</string>
+    <string name="itemDeleteFailure">Erro ao excluir item!</string>
+    <string name="onItemsLoadFailure">Erro ao carregar itens!</string>
+    <string name="deleteTitle">Tem certeza que deseja excluir?</string>
+    <string name="positiveBtn">Sim</string>
+    <string name="negativeBtn">Cancelar</string>
+    <string name="addItemBtn">Adicionar</string>
+    <string name="addItemTitle">Adicionar Item</string>
+    <string name="addItemMessage">Novo item:</string>
+    <string name="invalidValueOnAddItem">Valor inválido!</string>
+    <string name="editItemTitle">Editar Item</string>
+    <string name="editItemMessage">Nova quantidade de</string>
+    <string name="editItemBtn">Editar</string>
+    <string name="itemNameHint">Nome do item</string>
+    <string name="itemAmountHint">Quantidade</string>
     <string name="settings">Configurações</string>
     <string name="settingsBtnDescription">Botão de configurações</string>
     <string name="themeBtn">Tema</string>
