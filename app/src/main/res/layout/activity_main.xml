@@ -102,7 +102,7 @@
     <Button
         android:id="@+id/addListBtn"
         style="?android:attr/buttonBarButtonStyle"
-        android:layout_width="150dp"
+        android:layout_width="200dp"
         android:layout_height="48dp"
         android:layout_marginBottom="60dp"
         android:text="@string/addList"

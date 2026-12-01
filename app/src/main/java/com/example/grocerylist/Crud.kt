@@ -133,7 +133,7 @@ class Crud(private val context: Context) {
             deletarListaBtn.setOnClickListener {
                 AlertDialog.Builder(context)
                     .setTitle(context.getString(R.string.deleteTitle))
-                    .setMessage("${item.lista.name} - ${item.lista.items.size} itens")
+                    .setMessage(context.getString(R.string.listDeleteMessage))
                     .setPositiveButton(context.getString(R.string.positiveBtn)) {_,_ ->
                         dbRef.child(item.id)
                             .removeValue()

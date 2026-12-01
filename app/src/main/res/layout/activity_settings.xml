@@ -10,8 +10,9 @@
         android:layout_height="56dp"
         android:layout_marginStart="30dp"
         android:src="@drawable/ic_close"
+        android:contentDescription="@string/backBtnDescription"
         android:background="@android:color/transparent"
-        android:layout_alignParentEnd="true"/>
+        android:layout_toEndOf="@+id/settingsTitle"/>
 
     <TextView
         android:id="@+id/settingsTitle"
@@ -19,7 +20,7 @@
         android:layout_height="wrap_content"
         android:text="@string/settings"
         android:textSize="35sp"
-        android:layout_toStartOf="@+id/closeBtn"/>
+        android:layout_centerHorizontal="true"/>
 
     <TextView
         android:id="@+id/themeBtn"

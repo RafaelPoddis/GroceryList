@@ -15,7 +15,7 @@
     <string name="settingsBtnDescription">Settings Button</string>
     <string name="themeBtn">Theme</string>
     <string name="lanBtn">Language: </string>
-    <string name="defaultItemQntd">Items %1$d</string>
+    <string name="defaultItemQntd">%1$d items</string>
     <string name="createListBtn">Create List</string>
     <string name="noNameError">Add a name to the list!</string>
     <string name="noListsText">You don\'t have any lists!</string>
@@ -24,6 +24,7 @@
     <string name="listCreateFailure">Error creating list!</string>
     <string name="listDeleteSuccess">List deleted successfully!</string>
     <string name="listDeleteFailure">Error deleting list!</string>
+    <string name="listDeleteMessage">%1$s - %2$d items</string>
     <string name="itemCreateSuccess">Item added!</string>
     <string name="itemCreateFailure">Error adding item!</string>
     <string name="itemUpdateSuccess">Value edited!</string>
