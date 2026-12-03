@@ -2,7 +2,7 @@
 
 Aplicativo Android para criar e gerenciar listas de compras, com sincronização dos dados em tempo real.
 
-Projeto desenvolvido para a disciplina de **Gerenciamento de Conteúdo Mobile** do curso de **Análise e Desenvolvimento de Sistemas** da **Etep**, ministrada pelo professor **Lucas Renan**.
+Projeto desenvolvido para a disciplina de **Gerenciamento de Conteúdo Mobile** do curso de **Análise e Desenvolvimento de Sistemas** da **Etep**, ministrada pelo professor [**Lucas Renan**](https://github.com/LucasRenanCtrl).
 
 ## Funcionalidades
 
